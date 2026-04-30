@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+{% load static %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Dilshodbek Vaxobov</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --c0:#00010a;--c1:#060d1a;--c2:#0d1f33;
+  --ca:#00f5ff;--ca2:#0077aa;
+  --cg:#6b8499;--cw:#e0eeff;--cs:#a8c0d6;
+  --font:'Share Tech Mono',monospace;
+}
+body{background:var(--c0);font-family:var(--font);color:var(--cw);cursor:none;min-height:100vh;overflow-x:hidden;}
+
+/* SCANLINES */
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);pointer-events:none;z-index:9000;}
+
+/* CURSOR */
+#cur{position:fixed;width:16px;height:16px;border:1px solid var(--ca);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s;mix-blend-mode:screen;}
+#cur-d{position:fixed;width:3px;height:3px;background:var(--ca);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+body.hov #cur{transform:translate(-50%,-50%) scale(2);border-color:#00ff88;}
+
+/* TOP HUD */
+#hud-top{position:fixed;top:0;left:0;right:0;height:50px;background:rgba(0,2,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,245,255,.12);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:500;}
+.h-logo{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:var(--ca);letter-spacing:3px;display:flex;align-items:center;gap:8px;}
+.h-logo::before{content:'';width:6px;height:6px;border-radius:50%;background:#00ff88;box-shadow:0 0 7px #00ff88;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.1;}}
+.h-nav{display:flex;align-items:center;gap:10px;}
+.h-nav a{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(0,245,255,.5);text-decoration:none;padding:6px 14px;border:1px solid transparent;text-transform:uppercase;cursor:none;transition:all .22s;}
+.h-nav a:hover{color:var(--ca);border-color:rgba(0,245,255,.25);}
+.dl-btn{display:flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid rgba(255,150,0,.45);background:rgba(255,80,0,.06);color:rgba(255,160,0,.85);font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;cursor:none;text-decoration:none;transition:all .3s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));}
+.dl-btn:hover{border-color:#ffaa00;color:#ffaa00;background:rgba(255,160,0,.1);box-shadow:0 0 20px rgba(255,160,0,.12);}
+.dl-dot{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#ffe000,#ff7700);box-shadow:0 0 7px #ff8800;animation:blink 2s infinite;}
+
+/* MAIN */
+main{max-width:760px;margin:0 auto;padding:70px 20px 50px;}
+
+/* CV CARD */
+.cv-header{background:var(--c1);border:1px solid rgba(0,245,255,.14);border-radius:0;padding:28px 28px 0;margin-bottom:10px;position:relative;overflow:hidden;}
+.cv-header::before{content:'';position:absolute;left:0;top:0;width:2px;height:100%;background:var(--ca);}
+.cv-header::after{content:'';position:absolute;top:0;right:0;width:80px;height:80px;background:radial-gradient(circle at top right,rgba(0,245,255,.06),transparent 70%);pointer-events:none;}
+.cv-name{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700;color:var(--cw);letter-spacing:3px;margin-bottom:4px;}
+.cv-role{font-size:10px;color:var(--ca);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:7px;}
+.role-dot{width:6px;height:6px;border-radius:50%;background:var(--ca);box-shadow:0 0 7px var(--ca);animation:blink 1.5s infinite;flex-shrink:0;}
+.cv-contacts{display:flex;flex-wrap:wrap;gap:7px 20px;padding:12px 0;border-top:1px solid rgba(0,245,255,.08);}
+.cc{font-size:10px;color:var(--cs);display:flex;align-items:center;gap:5px;}
+.cc-ic{color:var(--ca);font-size:12px;}
+
+/* TABS */
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:0;}
+.tab{padding:7px 16px;font-family:var(--font);font-size:9px;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(0,245,255,.12);border-bottom:none;background:transparent;color:var(--cg);cursor:none;border-radius:0;transition:all .2s;}
+.tab:hover{color:var(--ca);border-color:rgba(0,245,255,.3);}
+.tab.on{background:var(--c1);color:var(--ca);border-color:rgba(0,245,255,.3);}
+
+/* PANELS */
+.panel{background:var(--c1);border:1px solid rgba(0,245,255,.12);padding:24px;display:none;min-height:260px;}
+.panel.on{display:block;}
+.sec-title{font-size:8px;letter-spacing:4px;color:var(--ca);text-transform:uppercase;border-bottom:1px solid rgba(0,119,170,.4);padding-bottom:4px;margin-bottom:14px;}
+.about-text{font-size:11px;color:var(--cs);line-height:1.9;}
+.hud-line{font-size:8px;color:var(--cg);letter-spacing:2px;padding:8px 0;text-align:right;border-top:1px solid rgba(0,245,255,.07);margin-top:16px;}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.skill-card{background:var(--c0);border:1px solid rgba(0,245,255,.1);padding:12px;}
+.skill-cat{font-size:8px;color:var(--ca);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.stag{font-size:9px;color:var(--cs);border:1px solid rgba(0,245,255,.12);padding:2px 7px;}
+.lang-row{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+.lang{display:flex;align-items:center;gap:12px;}
+.lang-name{font-size:10px;color:var(--cw);min-width:65px;}
+.lang-bar{flex:1;height:3px;background:rgba(0,245,255,.08);overflow:hidden;}
+.lang-fill{height:100%;background:linear-gradient(90deg,var(--ca),#00ff88);transition:width 1s ease;width:0%;}
+.lang-level{font-size:8px;color:var(--ca);min-width:50px;text-align:right;letter-spacing:1px;}
+
+/* PROJECTS */
+.proj-list{display:flex;flex-direction:column;gap:8px;}
+.proj{background:var(--c0);border:1px solid rgba(0,245,255,.1);padding:13px;cursor:none;transition:border-color .2s;}
+.proj:hover{border-color:rgba(0,245,255,.35);}
+.proj-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.proj-name{font-size:12px;color:var(--cw);font-family:'Orbitron',sans-serif;letter-spacing:1px;}
+.proj-year{font-size:8px;color:var(--cg);letter-spacing:1px;}
+.proj-desc{font-size:10px;color:var(--cs);line-height:1.7;margin-bottom:6px;}
+.proj-stack{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px;}
+.ptag{font-size:8px;color:var(--ca);border:1px solid rgba(0,119,170,.4);padding:1px 6px;}
+.proj-link{font-size:8px;color:rgba(0,245,255,.4);letter-spacing:1px;display:block;}
+
+/* EDU */
+.edu-list{display:flex;flex-direction:column;gap:10px;}
+.edu{background:var(--c0);border-left:2px solid var(--ca);padding:12px 16px;}
+.edu-uni{font-size:11px;color:var(--cw);margin-bottom:2px;}
+.edu-spec{font-size:10px;color:var(--cs);}
+.edu-years{font-size:8px;color:var(--ca);margin-top:4px;letter-spacing:2px;}
+
+/* CERTS */
+.cert-list{display:flex;flex-direction:column;gap:10px;}
+.cert{background:var(--c0);border:1px solid rgba(0,245,255,.1);padding:14px;display:flex;gap:14px;}
+.cert-icon{width:34px;height:34px;border:1px solid rgba(0,245,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;color:var(--ca);}
+.cert-title{font-size:11px;color:var(--cw);margin-bottom:2px;}
+.cert-sub{font-size:9px;color:var(--cs);}
+.cert-date{font-size:8px;color:var(--cg);margin-top:4px;letter-spacing:1px;}
+
+/* SOCIAL */
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.soc{background:var(--c0);border:1px solid rgba(0,245,255,.1);padding:10px 14px;display:flex;align-items:center;gap:10px;text-decoration:none;cursor:none;transition:all .2s;}
+.soc:hover{border-color:rgba(0,245,255,.4);background:rgba(0,245,255,.04);}
+.soc-platform{font-size:8px;color:var(--ca);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;}
+.soc-handle{font-size:10px;color:var(--cw);}
+.contact-box{margin-top:12px;background:var(--c0);border:1px solid rgba(0,245,255,.1);padding:14px 16px;}
+.cb-label{font-size:8px;color:var(--ca);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.cb-val{font-size:11px;color:var(--cs);}
+
+  /* ═══ MOBILE — cv.html ═══ */
+  @media(max-width:768px){
+    body{cursor:auto;}
+    #cur,#cur-d{display:none;}
+
+    #hud-top{
+      height:auto;min-height:44px;
+      flex-wrap:wrap;gap:6px;
+      padding:8px 12px;
+    }
+    .h-logo{font-size:10px;}
+    .h-nav a{font-size:10px;padding:4px 8px;}
+    .dl-btn{font-size:10px;padding:6px 12px;letter-spacing:1px;clip-path:none;}
+
+    main{padding:70px 12px 30px;}
+
+    .cv-name{font-size:16px;letter-spacing:1px;}
+    .cv-role{font-size:9px;letter-spacing:2px;}
+    .cv-contacts{gap:5px 12px;}
+    .cc{font-size:9px;}
+
+    .tabs{gap:2px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tab{flex-shrink:0;padding:6px 12px;font-size:8px;border-radius:0;}
+
+    .skill-grid{grid-template-columns:1fr !important;}
+
+    .social-grid{grid-template-columns:1fr !important;}
+
+    .panel{padding:16px 14px;}
+    .about-text{font-size:10px;}
+    .proj-name{font-size:10px;}
+    .proj-desc{font-size:9px;}
+  }
+
+  @media(max-width:480px){
+    .h-nav{display:none;}
+    .cv-name{font-size:14px;}
+  }
+
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-d"></div>
+
+<!-- HUD -->
+<header id="hud-top">
+  <div class="h-logo">SYS://CV — VAXOBOV</div>
+  <nav class="h-nav">
+    <a href="/">&#8592; SOLAR SYSTEM</a>
+    <a href="/arcade/">&#127918; ARCADE</a>
+  </nav>
+  <a href="{% url 'main:resume-download' %}" class="dl-btn">
+    <span class="dl-dot"></span>&#11015; PDF YUKLAB OLISH
+  </a>
+</header>
+
+<main>
+  <!-- HEADER -->
+  <div class="cv-header">
+    <div class="cv-name">DILSHODBEK VAXOBOV</div>
+    <div class="cv-role"><span class="role-dot"></span>Backend Engineer · Python &amp; Django</div>
+    <div class="cv-contacts">
+      <div class="cc"><span class="cc-ic">✉</span> milleniumdeath@gmail.com</div>
+      <div class="cc"><span class="cc-ic">✆</span> +998 93 997 59 09</div>
+      <div class="cc"><span class="cc-ic">⌖</span> Farg'ona, O'zbekiston</div>
+      <div class="cc"><span class="cc-ic">⌂</span> github.com/Milleniumdeath</div>
+      <div class="cc"><span class="cc-ic">in</span> linkedin.com/in/vaxobov-dilshodbek</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab on"  onclick="show('about',this)">Haqimda</button>
+    <button class="tab"     onclick="show('skills',this)">Ko'nikmalar</button>
+    <button class="tab"     onclick="show('projects',this)">Loyihalar</button>
+    <button class="tab"     onclick="show('edu',this)">Ta'lim</button>
+    <button class="tab"     onclick="show('certs',this)">Sertifikatlar</button>
+    <button class="tab"     onclick="show('social',this)">Kontakt</button>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="panel on" id="tab-about">
+    <div class="sec-title">Men haqimda</div>
+    <div class="about-text">
+      Kirishuvchan, bilimga va o'sishga intiluvchan, tartibni yoqtiruvchi backend dasturchiman.<br><br>
+      Django va Python yordamida real muammolarni hal qiluvchi veb ilovalar yarataman. Yangi texnologiyalar, gadjetlar va video o'yinlar (shooter, strategy) menga ilhom beradi. Har doim hushchahchah va muomalali bo'lishga harakat qilaman.<br><br>
+      2026-yilda universitetni tugataman — hozir diplom himoyasi qoldi. Barcha amaliy tajribam 8 ta mustaqil loyiha orqali oshirilgan.
+    </div>
+    <div class="hud-line">SYS://PROFILE_LOADED · UZB/FAR · LAT:40.38 LON:71.78</div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="panel" id="tab-skills">
+    <div class="sec-title">Texnik ko'nikmalar</div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="skill-cat">Backend</div>
+        <div class="skill-tags">
+          <span class="stag">Python</span><span class="stag">Django</span><span class="stag">DRF</span><span class="stag">SQLite</span><span class="stag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Frontend</div>
+        <div class="skill-tags">
+          <span class="stag">HTML</span><span class="stag">CSS</span><span class="stag">Bootstrap</span><span class="stag">Figma</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Tools</div>
+        <div class="skill-tags">
+          <span class="stag">Git</span><span class="stag">GitHub</span><span class="stag">PythonAnywhere</span><span class="stag">AI Tools</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="stag">Muammolarni hal etish</span><span class="stag">Jamoa</span><span class="stag">Tartib</span><span class="stag">Tez o'rganish</span>
+        </div>
+      </div>
+    </div>
+    <div class="sec-title" style="margin-top:18px;">Tillar</div>
+    <div class="lang-row">
+      <div class="lang">
+        <span class="lang-name">O'zbek</span>
+        <div class="lang-bar"><div class="lang-fill" data-w="100" style="width:0%"></div></div>
+        <span class="lang-level">Ona tili</span>
+      </div>
+      <div class="lang">
+        <span class="lang-name">Ingliz</span>
+        <div class="lang-bar"><div class="lang-fill" data-w="70" style="width:0%"></div></div>
+        <span class="lang-level">B2</span>
+      </div>
+      <div class="lang">
+        <span class="lang-name">Rus</span>
+        <div class="lang-bar"><div class="lang-fill" data-w="30" style="width:0%"></div></div>
+        <span class="lang-level">A2</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="panel" id="tab-projects">
+    <div class="sec-title">Loyihalar (8 ta)</div>
+    <div class="proj-list" id="proj-list"></div>
+  </div>
+
+  <!-- EDU -->
+  <div class="panel" id="tab-edu">
+    <div class="sec-title">Ta'lim</div>
+    <div class="edu-list">
+      <div class="edu">
+        <div class="edu-uni">Toshkent Axborot Texnologiyalar Universiteti — Farg'ona filiali</div>
+        <div class="edu-spec">Axborot texnologiyalari va dasturiy ta'minot</div>
+        <div class="edu-years">2022 → 2026</div>
+      </div>
+      <div class="edu">
+        <div class="edu-uni">Farg'ona Davlat Texnika Universiteti</div>
+        <div class="edu-spec">Kompyuter muhandisligi</div>
+        <div class="edu-years">2022 → 2026</div>
+      </div>
+    </div>
+    <div class="hud-line">Diplom himoyasi qoldi · 2026</div>
+  </div>
+
+  <!-- CERTS -->
+  <div class="panel" id="tab-certs">
+    <div class="sec-title">Sertifikatlar va yutuqlar</div>
+    <div class="cert-list">
+      <div class="cert">
+        <div class="cert-icon">⬡</div>
+        <div>
+          <div class="cert-title">Codial IT Academy — Backend Python</div>
+          <div class="cert-sub">Zamonaviy kasblar akademiyasi · MNSH IT Academy</div>
+          <div class="cert-date">16.10.2025 · №61</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon">◈</div>
+        <div>
+          <div class="cert-title">IT Park Farg'ona — INNOX 2025</div>
+          <div class="cert-sub">EcoGuard loyihasi · Biznes-inkubator akseleratori · Innovatsion Rivojlanish Agentligi</div>
+          <div class="cert-date">2025 · №9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="panel" id="tab-social">
+    <div class="sec-title">Bog'lanish</div>
+    <div class="about-text">Har qanday savol, taklif yoki hamkorlik uchun quyidagi kanallar orqali murojaat qiling.</div>
+    <div class="social-grid">
+      <a href="https://t.me/first_person_01" class="soc" target="_blank">
+        <span style="font-size:16px;color:var(--ca);">✈</span>
+        <div><div class="soc-platform">Telegram</div><div class="soc-handle">@first_person_01</div></div>
+      </a>
+      <a href="https://t.me/Vaxoboov_D" class="soc" target="_blank">
+        <span style="font-size:16px;color:var(--ca);">📡</span>
+        <div><div class="soc-platform">TG Kanal</div><div class="soc-handle">Vaxoboov_D</div></div>
+      </a>
+      <a href="https://instagram.com/astronaft_d" class="soc" target="_blank">
+        <span style="font-size:16px;color:var(--ca);">◈</span>
+        <div><div class="soc-platform">Instagram</div><div class="soc-handle">@astronaft_d</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/vaxobov-dilshodbek-697172277" class="soc" target="_blank">
+        <span style="font-size:16px;color:var(--ca);">in</span>
+        <div><div class="soc-platform">LinkedIn</div><div class="soc-handle">Dilshodbek Vaxobov</div></div>
+      </a>
+    </div>
+    <div class="contact-box" style="margin-top:12px;">
+      <div class="cb-label">Email</div>
+      <div class="cb-val">milleniumdeath@gmail.com</div>
+      <div class="cb-label" style="margin-top:10px;">Telefon</div>
+      <div class="cb-val">+998 93 997 59 09</div>
+    </div>
+  </div>
+</main>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curD=document.getElementById('cur-d');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  curD.style.left=e.clientX+'px';curD.style.top=e.clientY+'px';
+});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+// Tabs
+function show(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='skills') setTimeout(animLangs, 80);
+}
+function animLangs(){
+  document.querySelectorAll('.lang-fill').forEach(el=>{
+    el.style.width=el.dataset.w+'%';
+  });
+}
+
+// Projects
+const PROJS = [
+  {n:'X-H Imlo Lugat',y:'2024',d:"O'zbek tilida X va H harflari ishtirok etgan so'zlarni to'g'ri ishlatishga yordam beruvchi web ilova.",s:['Django','SQLite','Python'],u:'xhimlolugat.pythonanywhere.com'},
+  {n:'Transferlar 2025',y:'2024',d:"Futbol o'yinchilarining transfer tarixi va jamoalar ma'lumotlari tizimi.",s:['Django','PostgreSQL','Bootstrap'],u:'transferlar2025.pythonanywhere.com'},
+  {n:'Yangiliklar Sayti',y:'2024',d:"Ko'p mavzuli yangiliklar platformasi — komment, bog'lanish, o'qish imkoniyatlari.",s:['Django','SQLite','Comments'],u:'news2025.pythonanywhere.com'},
+  {n:'Qaytlar — To-Do',y:'2024',d:'Shaxsiy topshiriqlar boshqaruv tizimi. Registratsiya va shaxsiy kabinet.',s:['Django','Auth','CRUD'],u:'qaytlar.pythonanywhere.com'},
+  {n:'Omborxona Ilovasi',y:'2024',d:'Supermarket omborxonasi uchun kirim-chiqim va sotuvchi hisobi tizimi.',s:['Django','Inventory','Reports'],u:'omborxonailovasi2025.pythonanywhere.com'},
+  {n:'OTTA Moyka',y:'2024',d:"Avtomobil yuvish biznes platformasi — buyurtmalar, sodiqlik tanga, real-time bildirishnoma.",s:['Django','DRF','Notifications'],u:'otta.pythonanywhere.com'},
+  {n:'Book Shop',y:'2024',d:"Online kitob do'koni — ko'rish, qidirish, savat va buyurtma.",s:['Django','E-commerce','SQLite'],u:'github.com/Milleniumdeath/Book_shop_update'},
+  {n:'EcoGuard (Startup)',y:'2025',d:"Farg'ona IT Park akselerator dasturida taqdim etilgan ekologik monitoring startap loyihasi.",s:['Python','Django','Innovation'],u:"IT Park Farg'ona · INNOX 2025"},
+];
+const pl=document.getElementById('proj-list');
+PROJS.forEach(p=>{
+  const d=document.createElement('div');
+  d.className='proj';
+  d.innerHTML=`
+    <div class="proj-row"><span class="proj-name">${p.n}</span><span class="proj-year">${p.y}</span></div>
+    <div class="proj-desc">${p.d}</div>
+    <div class="proj-stack">${p.s.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+    <span class="proj-link">&#10095; ${p.u}</span>`;
+  pl.appendChild(d);
+});
+</script>
+</body>
+</html>

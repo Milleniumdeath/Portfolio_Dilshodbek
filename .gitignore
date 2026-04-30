@@ -1,0 +1,72 @@
+# ── PYTHON ──────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+*.egg-link
+.installed.cfg
+
+# ── VIRTUAL ENVIRONMENT ──────────────────────────
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# ── DJANGO ───────────────────────────────────────
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Static va media — local da kerak emas, serverdagi boshqacha
+staticfiles/
+
+# Media — rasm va fayllar (ixtiyoriy, agar git lfs ishlatmasangiz)
+# media/
+
+# ── MUHIT O'ZGARUVCHILARI ─────────────────────────
+.env
+.env.local
+.env.production
+*.env
+
+# ── IDE / EDITOR ─────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── PYTEST / TEST ─────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+
+# ── JUPYTER ──────────────────────────────────────
+.ipynb_checkpoints
+
+# ── OS ───────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini

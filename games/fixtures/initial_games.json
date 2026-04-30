@@ -1,0 +1,52 @@
+[
+  {
+    "model": "games.game",
+    "pk": 1,
+    "fields": {
+      "slug": "snake",
+      "name": "Snake.EXE",
+      "description": "Klassik ilon o'yini sci-fi stilida",
+      "is_active": true
+    }
+  },
+  {
+    "model": "games.game",
+    "pk": 2,
+    "fields": {
+      "slug": "asteroid",
+      "name": "Asteroid Shooter",
+      "description": "Asteroidlarni yo'q qiling",
+      "is_active": true
+    }
+  },
+  {
+    "model": "games.game",
+    "pk": 3,
+    "fields": {
+      "slug": "typing",
+      "name": "Type.Rush",
+      "description": "Tez va aniq tering",
+      "is_active": true
+    }
+  },
+  {
+    "model": "games.game",
+    "pk": 4,
+    "fields": {
+      "slug": "memory",
+      "name": "Memory.Grid",
+      "description": "Kartochkalarni juftlashtiring",
+      "is_active": true
+    }
+  },
+  {
+    "model": "games.game",
+    "pk": 5,
+    "fields": {
+      "slug": "flappy",
+      "name": "Flappy.EXE",
+      "description": "Qushni boshqar",
+      "is_active": true
+    }
+  }
+]
